@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collector Dashboard - Clean City</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+        <div class="sidebar">
+            <div class="sidebar-brand">🌿 Collector Portal</div>
+            <div class="sidebar-menu">
+                <a class="menu-item active" onclick="showColSection('tasks')">📋 My Active Tasks</a>
+                <a class="menu-item" onclick="showColSection('reviews')">⭐ My Reviews</a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="topbar">
+                <h2>Collector Dashboard</h2>
+                <div style="display:flex; align-items:center; gap: 1rem;">
+                    <span id="topbar-username" style="font-weight:600; color:var(--text-dark)"></span>
+                    <span id="col-status-badge" class="badge"></span>
+                    <button id="logout-btn" class="btn btn-primary"
+                        style="padding: 0.5rem 1rem; width: auto; border-radius:8px;">Logout</button>
+                </div>
+            </div>
+
+            <div class="container">
+
+                <div id="tasks-section" class="card">
+                    <h3 style="margin-bottom: 1.5rem">Current & Assigned Tasks</h3>
+                    <div id="tasks-container" style="display:flex; flex-direction:column; gap: 1.5rem;">
+                        <!-- dynamic tasks -->
+                    </div>
+                </div>
+
+                <div id="reviews-section" class="card" style="display:none;">
+                    <h3 style="margin-bottom: 1.5rem">User Reviews</h3>
+                    <div id="reviews-container" style="display:flex; flex-direction:column; gap: 1.5rem;">
+                        <!-- dynamic reviews -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Complete Modal (Camera) -->
+    <div id="complete-modal" class="auth-container"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:100;">
+        <div class="auth-card" style="padding: 2.5rem; max-width:600px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="margin:0;">Mark Task Completed</h3>
+                <button onclick="closeCompleteModal()"
+                    style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
+            </div>
+            <p class="text-muted mt-2">Capture the 'after' photo to prove the area is clean.</p>
+
+            <form onsubmit="submitTaskComplete(event)" style="margin-top: 1.5rem;">
+                <input type="hidden" id="complete-comp-id">
+
+                <div class="form-group">
+                    <label>📸 Live Camera Capture <span style="color:red">*</span></label>
+                    <div class="camera-container">
+                        <video id="col-video-stream" autoplay playsinline></video>
+                        <img id="col-video-preview" class="preview-image">
+                    </div>
+                    <div style="display:flex; gap: 1rem;">
+                        <button type="button" class="btn" style="background:#e5e7eb; color:var(--text-dark);"
+                            onclick="initColCam()" id="col-start-cam-btn">Open Camera</button>
+                        <button type="button" class="btn btn-primary" id="col-capture-cam-btn"
+                            style="display:none; background:var(--status-completed)" onclick="takeColPhoto()">Capture
+                            Clean Area</button>
+                        <button type="button" class="btn" style="background:#fef2f2; color:#b91c1c; display:none;"
+                            id="col-retake-cam-btn" onclick="retakeColPhoto()">Retake</button>
+                    </div>
+                </div>
+
+                <input type="hidden" id="col-captured-image-base64">
+
+                <button type="submit" class="btn btn-primary" style="margin-top: 1rem; width:100%;">Mark Task as
+                    Completed</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/collector.js"></script>
+</body>
+
+</html>
